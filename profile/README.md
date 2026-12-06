@@ -49,11 +49,11 @@
 
 ```mermaid
 flowchart TD
-    USER["학부모 · 교사 · 관리자"] --> WEB["Frontend<br/>React · Vercel"]
+    USER["학부모 · 교사<br/>관리자"] --> WEB["Frontend<br/>React · Vercel"]
     WEB <-->|"/api"| API["Backend<br/>Spring Boot"]
     API <--> DB[("MySQL")]
     API <-->|"AI 분석 요청 · 응답"| AI["AI Server<br/>FastAPI"]
-    AI --> MODELS["LLM · RAG<br/>문맥 분석 · 관련 규정 검색"]
+    AI --> MODELS["LLM · RAG<br/>문맥 분석<br/>관련 규정 검색"]
 
     classDef primary fill:#3b5bdb,stroke:#314fca,color:#ffffff
     classDef secondary fill:#ebeffb,stroke:#3b5bdb,color:#1c1a1a
