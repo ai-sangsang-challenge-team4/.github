@@ -45,6 +45,24 @@
 | **교사** | 받은 문의의 요약과 위험 판단 근거를 확인하고, 관련 규정·AI 답변 초안·공식 템플릿을 참고해 답변을 작성합니다. |
 | **관리자** | 공유된 문의의 처리 상태를 관리하고, 긴급 문의의 위험도 하향 요청을 검토합니다. |
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    USER["학부모 · 교사 · 관리자"] --> WEB["Frontend<br/>React · Vercel"]
+    WEB <-->|"/api"| API["Backend<br/>Spring Boot"]
+    API <--> DB[("MySQL")]
+    API <-->|"AI 분석 요청 · 응답"| AI["AI Server<br/>FastAPI"]
+    AI --> MODELS["LLM · RAG<br/>문맥 분석 · 관련 규정 검색"]
+
+    classDef primary fill:#3b5bdb,stroke:#314fca,color:#ffffff
+    classDef secondary fill:#ebeffb,stroke:#3b5bdb,color:#1c1a1a
+    class WEB,API,AI primary
+    class USER,DB,MODELS secondary
+```
+
+Vercel은 웹의 `/api` 요청을 Spring Boot로 전달합니다. 백엔드는 문의의 개인정보를 마스킹한 뒤 AI 서버로 보내고, 분석 결과를 반영해 위험도를 계산하고 안전 정책을 적용합니다.
+
 ## 프로젝트 구성
 
 | 저장소 | 담당 영역 |
@@ -52,3 +70,12 @@
 | **Frontend** | React·TypeScript 기반 역할별 웹 화면과 문의·답변 흐름 |
 | **Backend** | Spring Boot 기반 인증·권한, 문의·대화 관리, 위험도 판정 및 안전 정책 |
 | **AI** | FastAPI 기반 문맥 분석, 완충 요약 및 답변 초안 생성 |
+
+## Team Teacher Hub
+
+| 이름 | 역할 |
+| --- | --- |
+| **이채연** | AI · Planning |
+| **나연우** | AI · Data |
+| **최서아** | AI · Backend |
+| **조예인** | Frontend · Design |
